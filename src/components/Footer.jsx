@@ -7,7 +7,7 @@ const Footer = () => {
 
     const navLinks = [
         { label: 'DOMUS', href: '#hero' },
-        { label: 'RECORDS', href: '#projects' },
+        { label: 'RECORDS', href: '#projectShowcase' },
         { label: 'IDENTITY', href: '#features' },
         { label: 'CONTACT', href: '#footer' }
     ];
@@ -112,15 +112,42 @@ const Footer = () => {
                             fontFamily: '"Cinzel", serif', fontSize: '0.6rem', letterSpacing: '0.3em', color: 'rgba(197, 174, 121, 0.4)',
                             marginBottom: '2rem'
                         }}>[ CORRESPONDENCE ]</div>
-                        <a href="mailto:hello@kryvvo.studio" style={{
-                            fontFamily: '"Cinzel Decorative", serif',
-                            fontSize: '1.2rem',
-                            color: '#fff',
-                            letterSpacing: '0.05em',
-                            display: 'block',
-                            marginBottom: '2rem',
-                            textDecoration: 'none'
-                        }}>hello@kryvvo.studio</a>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '2.5rem' }}>
+                            <a href="mailto:tuhin.thakur1233@gmail.com" style={{
+                                fontFamily: '"Playfair Display", serif',
+                                fontStyle: 'italic',
+                                fontSize: '1.1rem',
+                                color: '#fff',
+                                opacity: 0.7,
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '1rem',
+                                justifyContent: isMobile ? 'center' : 'flex-end',
+                                textDecoration: 'none',
+                                textTransform: 'none',
+                                transition: 'opacity 0.3s ease'
+                            }}>
+                                <span style={{ width: '6px', height: '6px', border: '1px solid #c5ae79', borderRadius: '50%' }} />
+                                tuhin.thakur1233@gmail.com
+                            </a>
+                            <a href="mailto:antaraduttakol157@gmail.com" style={{
+                                fontFamily: '"Playfair Display", serif',
+                                fontStyle: 'italic',
+                                fontSize: '1.1rem',
+                                color: '#fff',
+                                opacity: 0.7,
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '1rem',
+                                justifyContent: isMobile ? 'center' : 'flex-end',
+                                textDecoration: 'none',
+                                textTransform: 'none',
+                                transition: 'opacity 0.3s ease'
+                            }}>
+                                <span style={{ width: '6px', height: '6px', border: '1px solid #c5ae79', borderRadius: '50%' }} />
+                                antaraduttakol157@gmail.com
+                            </a>
+                        </div>
 
                         <div style={{ display: 'flex', gap: '1.5rem', justifyContent: isMobile ? 'center' : 'flex-end' }}>
                             {socialLinks.map((social, idx) => (

@@ -12,24 +12,27 @@ const ProjectShowcase = () => {
     const projects = [
         {
             id: 'REF_01',
-            title: 'AURA RENAISSANCE',
-            category: 'IDENTITY ARCHITECTURE',
-            description: 'Forging an ethereal presence through golden-ratio typography and cinematic branding sequences.',
-            image: '/assets/project2.png'
+            title: 'HIGH TABLE',
+            category: 'INSTITUTIONAL LIQUIDITY',
+            description: 'Empowering institutional traders with the speed, depth, and connectivity required to dominate the digital asset landscape.',
+            image: '/assets/hightable.png',
+            link: 'https://hightable.ai/'
         },
         {
             id: 'REF_02',
-            title: 'KINETIC MONUMENT',
+            title: 'HOBI HUB',
             category: 'MOTION ENGINEERING',
             description: 'High-fidelity procedural animations that transform static digital spaces into living blueprints.',
-            image: '/assets/project3.png'
+            image: '/assets/hobi2.png',
+            link: 'https://hobi.co.in/'
         },
         {
             id: 'REF_03',
-            title: 'ETHEREAL BLUEPRINT',
+            title: 'ADYAN .IN',
             category: 'WEB FABRICATIONS',
             description: 'The construction of unyielding digital legacies through artisanal code and historical design theory.',
-            image: '/assets/project2.png'
+            image: '/assets/adyan.png',
+            link: 'https://adyan.in/'
         },
         {
             id: 'REF_04',
@@ -81,9 +84,11 @@ const ProjectShowcase = () => {
             const currentItem = `.project-item-${i}`;
             const nextItem = `.project-item-${i + 1}`;
 
-            // Initial positioning for items except the first
+            // Initial positioning: only first item is clickable and on top
             if (i > 0) {
-                gsap.set(currentItem, { opacity: 0, scale: 0.8, y: 100 });
+                gsap.set(currentItem, { opacity: 0, scale: 0.8, y: 100, pointerEvents: 'none', zIndex: 1 });
+            } else {
+                gsap.set(currentItem, { pointerEvents: 'auto', zIndex: 10 });
             }
 
             // Animation sequence for each project
@@ -93,18 +98,22 @@ const ProjectShowcase = () => {
                     opacity: 0,
                     scale: 1.2,
                     filter: "blur(20px)",
+                    pointerEvents: 'none',
+                    zIndex: 1,
                     duration: 0.8,
                     ease: "power2.inOut"
                 }, i + 0.5);
 
                 // Enter next
                 sectionTl.fromTo(nextItem,
-                    { opacity: 0, scale: 0.5, filter: "blur(30px)", y: 200 },
+                    { opacity: 0, scale: 0.5, filter: "blur(30px)", y: 200, pointerEvents: 'none', zIndex: 1 },
                     {
                         opacity: 1,
                         scale: 1,
                         filter: "blur(0px)",
                         y: 0,
+                        pointerEvents: 'auto',
+                        zIndex: 10,
                         duration: 1,
                         ease: "power3.out"
                     },
@@ -343,27 +352,61 @@ const ProjectShowcase = () => {
                                         paddingLeft: '2rem'
                                     }}>{p.description}</p>
 
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
-                                        <div style={{
-                                            width: '40px',
-                                            height: '40px',
-                                            border: '1px solid rgba(197, 174, 121, 0.5)',
-                                            borderRadius: '50%',
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            justifyContent: 'center',
-                                            cursor: 'pointer',
-                                            color: '#c5ae79'
-                                        }}>
-                                            +
+                                    {p.link ? (
+                                        <a
+                                            href={p.link}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            style={{
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                gap: '2rem',
+                                                cursor: 'pointer',
+                                                textDecoration: 'none'
+                                            }}
+                                        >
+                                            <div style={{
+                                                width: '40px',
+                                                height: '40px',
+                                                border: '1px solid rgba(197, 174, 121, 0.5)',
+                                                borderRadius: '50%',
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'center',
+                                                color: '#c5ae79'
+                                            }}>
+                                                +
+                                            </div>
+                                            <span style={{
+                                                fontFamily: '"Cinzel", serif',
+                                                fontSize: '0.7rem',
+                                                letterSpacing: '0.3em',
+                                                color: '#c5ae79'
+                                            }}>LAUNCH_INTERFACE</span>
+                                        </a>
+                                    ) : (
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
+                                            <div style={{
+                                                width: '40px',
+                                                height: '40px',
+                                                border: '1px solid rgba(197, 174, 121, 0.5)',
+                                                borderRadius: '50%',
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'center',
+                                                color: '#c5ae79',
+                                                cursor: 'default'
+                                            }}>
+                                                +
+                                            </div>
+                                            <span style={{
+                                                fontFamily: '"Cinzel", serif',
+                                                fontSize: '0.7rem',
+                                                letterSpacing: '0.3em',
+                                                color: '#c5ae79'
+                                            }}>DECRYPT_STUDY</span>
                                         </div>
-                                        <span style={{
-                                            fontFamily: '"Cinzel", serif',
-                                            fontSize: '0.7rem',
-                                            letterSpacing: '0.3em',
-                                            color: '#c5ae79'
-                                        }}>DECRYPT_STUDY</span>
-                                    </div>
+                                    )}
                                 </div>
                             </div>
                         </div>
